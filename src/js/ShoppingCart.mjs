@@ -1,7 +1,7 @@
 import { renderListWithTemplate } from './utils.mjs';
 
 function cartItemTemplate(item) {
-  const imageSrc = item.Image.replace('../', '/');
+  const imageSrc = item.Images.PrimaryMedium;
 
   return `<li class="cart-card divider">
   <a href="javascript:void(0)" class="cart-card__image">
