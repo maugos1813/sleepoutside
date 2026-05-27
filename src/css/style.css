@@ -309,3 +309,32 @@ footer {
 .category-card h3 {
   font-size: 1rem;
 }
+
+/* Search form in header */
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.search-input {
+  padding: 0.3em 0.6em;
+  font-size: var(--small-font);
+  border: 1px solid var(--light-grey);
+  border-radius: 4px 0 0 4px;
+  outline: none;
+  width: 160px;
+}
+
+.search-input:focus {
+  border-color: var(--primary-color);
+}
+
+.search-btn {
+  padding: 0.3em 0.6em;
+  font-size: var(--small-font);
+  border-radius: 0 4px 4px 0;
+  background-color: var(--primary-color);
+  border: none;
+  cursor: pointer;
+}
