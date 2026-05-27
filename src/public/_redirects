@@ -1,1 +1,5 @@
-/* /index.html 200
+/product_listing/*  /product_listing/index.html  200
+/cart/*             /cart/index.html              200
+/checkout/*         /checkout/index.html          200
+/product_pages/*    /product_pages/index.html     200
+/search/*           /search/index.html            200
