@@ -39,10 +39,10 @@ export default class ProductDetails {
       <h2 class="divider">${this.product.NameWithoutBrand}</h2>
 
       <img
-        class="divider"
-        src="${this.product.Image.replace('../', '/')}"
-        alt="${this.product.NameWithoutBrand}"
-      />
+  class="divider"
+  src="${this.product.Images.PrimaryLarge}"
+  alt="${this.product.NameWithoutBrand}"
+/>
 
       <p class="product-card__price">
         $${this.product.FinalPrice}
