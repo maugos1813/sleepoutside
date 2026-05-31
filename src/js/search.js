@@ -1,4 +1,4 @@
-import ProductData from './ProductData.mjs';
+import ExternalServices from './ExternalServices.mjs';
 import { loadHeaderFooter, getParam, renderListWithTemplate } from './utils.mjs';
 
 loadHeaderFooter();
@@ -6,7 +6,7 @@ loadHeaderFooter();
 const baseURL = import.meta.env.VITE_SERVER_URL;
 
 async function searchProducts(query) {
-  const dataSource = new ProductData();
+  const dataSource = new ExternalServices();
   const categories = ['tents', 'backpacks', 'sleeping-bags', 'hammocks'];
 
   // trae todas las categorías en paralelo
