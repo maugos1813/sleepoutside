@@ -4,16 +4,56 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sleep Outside | Checkout</title>
-    <link rel="stylesheet" href="../css/style.css" />
-    <script src="../js/checkout.js" type="module"></script>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/checkout.js" type="module"></script>
   </head>
 
   <body>
     <header class="divider" id="main-header"></header>
 
     <main class="divider">
-      <section class="products">
+      <section class="checkout">
         <h2>Review & Place your Order</h2>
+
+        <div class="checkout-wrapper">
+
+          <form id="checkout-form">
+
+            <fieldset>
+              <legend>Customer Name</legend>
+              <label>First Name <input type="text" name="fname" required /></label>
+              <label>Last Name  <input type="text" name="lname" required /></label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Address</legend>
+              <label>Street Address <input type="text" name="street" required /></label>
+              <label>City           <input type="text" name="city"   required /></label>
+              <label>State          <input type="text" name="state"  required /></label>
+              <label>Zip Code       <input type="text" name="zip"    required /></label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Payment</legend>
+              <label>Credit Card Number <input type="text" name="cardNumber" required /></label>
+              <label>Expiration Date    <input type="text" name="expiration" required /></label>
+              <label>Security Code      <input type="text" name="code"       required /></label>
+            </fieldset>
+
+            <button type="submit" class="button">Place Order</button>
+
+          </form>
+
+          <div class="order-summary" id="order-summary">
+            <h3>Order Summary</h3>
+            <p>Items: <span id="num-items">0</span></p>
+            <p>Subtotal: <span id="subtotal">$0.00</span></p>
+            <p>Tax (6%): <span id="tax">$0.00</span></p>
+            <p>Shipping: <span id="shipping">$0.00</span></p>
+            <p><strong>Order Total: <span id="order-total">$0.00</span></strong></p>
+          </div>
+
+        </div>
       </section>
     </main>
 

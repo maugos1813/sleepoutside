@@ -29,9 +29,18 @@ export default class ShoppingCart {
       return;
     }
     this.renderCart(cartItems);
+    this.renderTotal(cartItems);
   }
 
   renderCart(cartItems) {
     renderListWithTemplate(cartItemTemplate, this.listElement, cartItems);
+  }
+
+  renderTotal(cartItems) {
+    const total = cartItems.reduce((sum, item) => sum + item.FinalPrice, 0);
+    const totalElement = document.querySelector('#cart-total');
+    if (totalElement) {
+      totalElement.textContent = `$${total.toFixed(2)}`;
+    }
   }
 }
