@@ -1,4 +1,4 @@
-import { getLocalStorage } from './utils.mjs';
+import { getLocalStorage, alertMessage } from './utils.mjs';
 
 function packageItems(items) {
   return items.map((item) => ({
@@ -35,12 +35,6 @@ export default class CheckoutProcess {
   }
 
   calculateItemSubTotal() {
-    console.log('outputSelector:', this.outputSelector);
-    console.log('num-items element:', document.querySelector(`${this.outputSelector} #num-items`));
-    console.log('list:', this.list);
-
-
-
     this.itemTotal = this.list.reduce((sum, item) => sum + item.FinalPrice, 0);
 
     document.querySelector(`${this.outputSelector} #num-items`).innerText = this.list.length;
@@ -62,25 +56,27 @@ export default class CheckoutProcess {
   }
 
   async checkout(form) {
-    const orderData = formDataToJSON(form);
-    orderData.orderDate = new Date().toISOString();
-    orderData.orderTotal = this.orderTotal.toFixed(2);
-    orderData.tax = this.tax.toFixed(2);
-    orderData.shipping = this.shipping;
-    orderData.items = packageItems(this.list);
-
-    console.log('Order data:', orderData);
-
-    const url = 'https://wdd330-backend.onrender.com/checkout';
-    const options = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(orderData),
-    };
-
-    const response = await fetch(url, options);
-    const data = await response.json();
-    console.log('Server response:', data);
-    return data;
+    try {
+      const orderData = formDataToJSON(form);
+      orderData.orderDate = new Date().toISOString();
+      orderData.orderTotal = this.orderTotal.toFixed(2);
+      orderData.tax = this.tax.toFixed(2);
+      orderData.shipping = this.shipping;
+      orderData.items = packageItems(this.list);
+    
+      const externalServices = new (await import('./ExternalServices.mjs')).default();
+      const data = await externalServices.checkout(orderData);
+    
+      localStorage.removeItem(this.key);
+      window.location.href = '/checkout/success.html';
+    } catch(err) {
+      console.log('Error:', err);
+      if (err.name === 'servicesError') {
+        const messages = Object.values(err.message).join(', ');
+        alertMessage(messages);
+      } else {
+        alertMessage('Something went wrong. Please try again.');
+      }
+    }
   }
-}
+} 

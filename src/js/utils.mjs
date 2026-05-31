@@ -61,3 +61,34 @@ export async function loadHeaderFooter() {
   renderWithTemplate(headerTemplate, headerElement);
   renderWithTemplate(footerTemplate, footerElement);
 }
+
+export function alertMessage(message, scroll = true) {
+  const existing = document.querySelector('.alert-overlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.classList.add('alert-overlay');
+  overlay.style.cssText = `
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); display: flex; align-items: center;
+    justify-content: center; z-index: 1000;
+  `;
+
+  overlay.innerHTML = `
+    <div style="background: white; border-radius: 8px; padding: 2rem; max-width: 400px;
+      width: 90%; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+      <p style="color: #333; font-size: 1rem; margin-bottom: 1.5rem;">${message}</p>
+      <button class="button alert-close" style="cursor: pointer;">OK</button>
+    </div>
+  `;
+
+  overlay.addEventListener('click', function(e) {
+    if (e.target.classList.contains('alert-close') || e.target === overlay) {
+      overlay.remove();
+    }
+  });
+
+  document.body.appendChild(overlay);
+
+  if (scroll) window.scrollTo(0, 0);
+}
